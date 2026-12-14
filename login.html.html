@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | {{ pharmacy_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    body {
+      background: radial-gradient(circle at top right, #16325b, #06101f 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .login-head {
+      background: linear-gradient(135deg, #0a192f, #112240);
+      color: #ffffff;
+      padding: 28px 26px;
+      border-bottom: 3px solid #22d3ee;
+    }
+    .login-head h1 { font-size: 20px; margin-bottom: 4px; }
+    .login-head p { font-size: 12.5px; color: #a5f3fc; }
+    .login-body { padding: 26px; }
+    .demo-creds {
+      margin-top: 18px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-head">
+      <h1>MedVault AI + IoT</h1>
+      <p>Smart Medical Inventory Management System</p>
+    </div>
+    <div class="login-body">
+      {% if error %}
+      <div class="alert-banner alert-danger" style="margin-bottom:16px;">{{ error }}</div>
+      {% endif %}
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="alert-banner alert-info" style="margin-bottom:16px;">{{ messages[0] }}</div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="/login">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required autofocus placeholder="Enter username" />
+        </div>
+        <div class="form-group" style="margin-bottom:18px;">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">Sign In to Console</button>
+      </form>
+
+      <div class="demo-creds">
+        <strong>Default Local Accounts:</strong><br />
+        Admin: <code>admin</code> / <code>Admin@123</code><br />
+        Pharmacist: <code>pharmacist</code> / <code>Pharma@123</code>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
